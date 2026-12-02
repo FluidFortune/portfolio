@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Clinician | Eric Becker — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Mono:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Mono:wght@300;400;500&display=swap"></noscript>
+  <style>
+    :root {
+      --paper:#faf8f4;--paper-dark:#f0ede6;--ink:#1a1614;--ink-mid:#4a4340;
+      --ink-light:#8a7f78;--ink-faint:#c5bdb5;--accent:#c17f3a;--accent-dim:#9a6128;
+      --accent-pale:#f5ead8;--rule:#ddd8d0;--green:#2d5a3d;--green-pale:#e8f0eb;
+      --font-disp:'Playfair Display',Georgia,serif;
+      --font-body:'Source Serif 4',Georgia,serif;
+      --font-mono:'DM Mono',monospace;
+      --max-w:800px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:17px}
+    body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.75;-webkit-font-smoothing:antialiased}
+    nav{border-bottom:1px solid var(--rule);padding:.75rem 2rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;background:var(--paper);z-index:100}
+    nav a{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;color:var(--ink-mid);text-decoration:none;transition:.15s}
+    nav a:hover{color:var(--accent)}
+    nav .back{color:var(--ink-light)}
+    nav .spacer{flex:1}
+    .hero{max-width:var(--max-w);margin:0 auto;padding:3.5rem 2rem 2.5rem;border-bottom:2px solid var(--ink)}
+    .hero-eyebrow{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ink-light);margin-bottom:.5rem}
+    .hero h1{font-family:var(--font-disp);font-size:clamp(1.8rem,5vw,3rem);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-bottom:.5rem}
+    .hero-sub{font-family:var(--font-body);font-size:1rem;color:var(--accent-dim);font-style:italic;font-weight:300;margin-bottom:1.5rem}
+    .hero-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .badge{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;padding:.2rem .6rem;border:1px solid}
+    .badge-live{color:var(--green);border-color:var(--green)}
+    .badge-alpha{color:var(--accent-dim);border-color:var(--accent-dim)}
+    .badge-agpl{color:var(--ink-mid);border-color:var(--rule)}
+    .badge-mit{color:var(--ink-mid);border-color:var(--rule)}
+    .hero-links{display:flex;gap:.75rem;flex-wrap:wrap}
+    .btn{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;padding:.4rem 1rem;text-decoration:none;border:1px solid;transition:.15s;display:inline-block}
+    .btn-primary{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+    .btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+    .btn-sec{color:var(--ink-mid);border-color:var(--rule)}
+    .btn-sec:hover{border-color:var(--ink-mid);color:var(--ink)}
+    .body{max-width:var(--max-w);margin:0 auto;padding:0 2rem 6rem}
+    .section{padding-top:3rem}
+    .section-rule{display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem}
+    .section-rule::before{content:'';flex:1;height:1px;background:var(--ink)}
+    .section-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.25em;color:var(--ink);white-space:nowrap}
+    p{font-size:.95rem;color:var(--ink-mid);line-height:1.8;margin-bottom:1.1rem}
+    p:last-child{margin-bottom:0}
+    strong{color:var(--ink);font-weight:600}
+    h3{font-family:var(--font-disp);font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.01em}
+    .problem-block{border-left:3px solid var(--accent);padding:1rem 1.25rem;background:var(--paper-dark);margin:1rem 0}
+    .problem-block-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--accent-dim);margin-bottom:.4rem}
+    .solution-block{border-left:3px solid var(--green);padding:1rem 1.25rem;background:var(--green-pale);margin:1rem 0}
+    .solution-block-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--green);margin-bottom:.4rem}
+    .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:1.25rem 0}
+    .tag{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;color:var(--ink-light);border:1px solid var(--rule);padding:.15rem .5rem;background:var(--paper-dark)}
+    blockquote{border-left:3px solid var(--ink-faint);padding:.75rem 1.25rem;font-style:italic;color:var(--ink-mid);margin:1.5rem 0;font-size:.92rem}
+    footer{border-top:2px solid var(--ink);max-width:var(--max-w);margin:0 auto;padding:1.5rem 2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer p{font-family:var(--font-mono);font-size:.6rem;color:var(--ink-light)}
+    footer a{color:var(--ink-mid);text-decoration:none}
+    footer a:hover{color:var(--accent)}
+    .tw{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--rule)}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;color:var(--ink-light);text-align:left;padding:.55rem .8rem;background:var(--paper-dark);border-bottom:1px solid var(--rule)}
+    td{padding:.55rem .8rem;border-top:1px solid var(--rule);color:var(--ink-mid);vertical-align:top;line-height:1.55}
+    td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+    .status{border-left:3px solid var(--ink-faint);padding:1rem 1.25rem;background:var(--paper-dark);margin:1.25rem 0}
+    .status-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--ink-light);margin-bottom:.4rem}
+    a.in{color:var(--accent-dim)}
+</style>
+
+</head>
+<body>
+<nav>
+  <a href="index.html" class="back">← Portfolio</a>
+  <div class="spacer"></div>
+  <a href="https://fluidfortune.com" target="_blank">fluidfortune.com</a>
+  <a href="https://github.com/FluidFortune" target="_blank">GitHub</a>
+</nav>
+<div class="hero">
+  <div class="hero-eyebrow">RF Analysis — Browser Workbench</div>
+  <h1>The Clinician</h1>
+  <div class="hero-sub">Collect in the field. Diagnose at the desk.</div>
+  <div class="hero-badges"><span class="badge badge-alpha">IN DEVELOPMENT</span><span class="badge badge-agpl">AGPL-3.0-OR-LATER</span><span class="badge badge-agpl">COMMERCIAL LICENSE AVAILABLE</span></div>
+  <div class="hero-links"><a href="https://fluidfortune.com/the-clinician.html" class="btn btn-primary" target="_blank" rel="noopener">Project Page</a><a href="https://fluidfortune.com/signals-atlas.html" class="btn btn-sec" target="_blank" rel="noopener">Signals Atlas</a><a href="pisces-moon-os.html" class="btn btn-sec">Pisces Moon OS</a></div>
+</div>
+<div class="body">
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">What It Is</div></div>
+    <p>Pisces Moon devices collect: Wi-Fi, Bluetooth and LoRa sightings with a GPS position, written to session files on an SD card. <strong>The Clinician</strong> is where those sessions are read. If the suite were an office package, this is the spreadsheet and statistics program for RF survey data.</p>
+    <p>It is one HTML file plus a few shared libraries, opened in a browser. There is no build step, no server, no account and no upload. The division of labour across the platform is deliberate: the devices collect, the browser analyses.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">The Workbench</div></div>
+    <div class="tw"><table>
+      <thead><tr><th>PANE</th><th>WHAT IT DOES</th></tr></thead>
+      <tbody>
+        <tr><td>Data and Studio</td><td>Import, inspect, edit and author datasets, with typed columns for coordinates, signal strength and addresses. Importers for WiGLE-format and Pisces Moon files repair rows broken by commas or line breaks in a network name.</td></tr>
+        <tr><td>Map</td><td>Geotagged sightings on a Leaflet map, including heatmaps.</td></tr>
+        <tr><td>Statistics and Charts</td><td>Distributions and charts off any column.</td></tr>
+        <tr><td>Intelligence</td><td>Cross-protocol correlation, signal-strength localisation with an error radius in metres, co-occurrence, channel health, vendor lookup, and a hash-chained activity log.</td></tr>
+        <tr><td>Report</td><td>A written findings document from a session.</td></tr>
+        <tr><td>Live</td><td>A real-time tab fed by Pisces Link, with per-band channel views and deauthentication-flood detection.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ten single-purpose sibling apps sit beside it, among them Anomaly Watch, a coverage mapper, a device census and Fix Audit.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">Fix Audit</div></div>
+    <p>A wardrive row is only as good as the position stamped on it, and a bad position looks exactly like a good one in a CSV. Fix Audit checks a session against a second witness: the fixed Wi-Fi access points it heard. A router on a building does not move.</p>
+    <div class="problem-block"><div class="problem-block-label">The Problem</div><p>An audit of eight months of logs found a twelve-minute stretch where a parked recorder reported a moving track 556 km away while it kept hearing its usual networks. Nothing in the file marked it as wrong, and nothing could say why it happened.</p></div>
+    <div class="solution-block"><div class="solution-block-label">The Method</div><p>An access point becomes a landmark when at least two sessions agree on where it is. A scan is flagged when the landmarks' signal-weighted centre is more than 500 m from the GPS position and at least three of them are farther away than their signal strength allows. With the receiver's quality log alongside, each event gets a cause: antenna fault, poor geometry, an estimated fix, an indoor fade, or a signal pattern that looks spoofed.</p></div>
+    <p>It also compares two recorders on the same trip: same-second GPS agreement, overlap in what they heard, signal offset and time spent apart. A cleaned file can be exported with the flagged rows removed.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">Pisces Link</div></div>
+    <p>A small Python program, standard library only, that reads up to three Pisces radios over USB, merges them into one GPS-stamped stream, serves the workbench to a local browser and records everything to disk. It is receive-only and binds to the local machine. The planned field rig is three boards on a powered hub into a Linux tablet.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">A Defensive Tool, On Purpose</div></div>
+    <p>The analysis modules were audited and the offensive parts removed. A module that once produced exploit references and credential guesses was cut down to a risk-indicator layer that reports encryption posture and configuration to verify. Anomaly Watch matches the signatures of common attack hardware and reports them; it does not respond to them.</p>
+    <blockquote>A tool that detects and understands is in scope. A tool that emits an action against a system you do not own is not.</blockquote>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">Status</div></div>
+    <div class="status"><div class="status-label">NOVEMBER 2026</div><p>In development. The workbench is in daily use on recorded sessions. Fix Audit and the Anomaly Watch signature checks are tested in Node and a headless browser against synthetic sessions that replay real findings. The live path has been run end to end against a simulator and has not yet been tested with hardware attached.</p></div>
+    <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Leaflet</span><span class="tag">Canvas</span><span class="tag">Python</span><span class="tag">WiGLE CSV</span><span class="tag">NMEA / GNSS</span><span class="tag">SHA-256</span></div>
+  </div>
+</div>
+<footer>
+  <p>Eric Becker — Fluid Fortune — November 2026</p>
+  <p><a href="index.html">← Portfolio</a> &nbsp;·&nbsp; <a href="https://fluidfortune.com">Main Site</a> &nbsp;·&nbsp; <a href="mailto:forge@fluidfortune.com">forge@fluidfortune.com</a></p>
+</footer>
+</body>
+</html>

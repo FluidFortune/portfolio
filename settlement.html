@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settlement | Eric Becker — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Mono:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Mono:wght@300;400;500&display=swap"></noscript>
+  <style>
+    :root {
+      --paper:#faf8f4;--paper-dark:#f0ede6;--ink:#1a1614;--ink-mid:#4a4340;
+      --ink-light:#8a7f78;--ink-faint:#c5bdb5;--accent:#c17f3a;--accent-dim:#9a6128;
+      --accent-pale:#f5ead8;--rule:#ddd8d0;--green:#2d5a3d;--green-pale:#e8f0eb;
+      --font-disp:'Playfair Display',Georgia,serif;
+      --font-body:'Source Serif 4',Georgia,serif;
+      --font-mono:'DM Mono',monospace;
+      --max-w:800px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:17px}
+    body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.75;-webkit-font-smoothing:antialiased}
+    nav{border-bottom:1px solid var(--rule);padding:.75rem 2rem;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;background:var(--paper);z-index:100}
+    nav a{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;color:var(--ink-mid);text-decoration:none;transition:.15s}
+    nav a:hover{color:var(--accent)}
+    nav .back{color:var(--ink-light)}
+    nav .spacer{flex:1}
+    .hero{max-width:var(--max-w);margin:0 auto;padding:3.5rem 2rem 2.5rem;border-bottom:2px solid var(--ink)}
+    .hero-eyebrow{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ink-light);margin-bottom:.5rem}
+    .hero h1{font-family:var(--font-disp);font-size:clamp(1.8rem,5vw,3rem);font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-bottom:.5rem}
+    .hero-sub{font-family:var(--font-body);font-size:1rem;color:var(--accent-dim);font-style:italic;font-weight:300;margin-bottom:1.5rem}
+    .hero-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .badge{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;padding:.2rem .6rem;border:1px solid}
+    .badge-live{color:var(--green);border-color:var(--green)}
+    .badge-alpha{color:var(--accent-dim);border-color:var(--accent-dim)}
+    .badge-plain{color:var(--ink-mid);border-color:var(--rule)}
+    .hero-links{display:flex;gap:.75rem;flex-wrap:wrap}
+    .btn{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;padding:.4rem 1rem;text-decoration:none;border:1px solid;transition:.15s;display:inline-block}
+    .btn-primary{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+    .btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+    .btn-sec{color:var(--ink-mid);border-color:var(--rule)}
+    .btn-sec:hover{border-color:var(--ink-mid);color:var(--ink)}
+    .body{max-width:var(--max-w);margin:0 auto;padding:0 2rem 6rem}
+    .section{padding-top:3rem}
+    .section-rule{display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem}
+    .section-rule::before{content:'';flex:1;height:1px;background:var(--ink)}
+    .section-label{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.25em;color:var(--ink);white-space:nowrap}
+    p{font-size:.95rem;color:var(--ink-mid);line-height:1.8;margin-bottom:1.1rem}
+    p:last-child{margin-bottom:0}
+    strong{color:var(--ink);font-weight:600}
+    h3{font-family:var(--font-disp);font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.01em}
+    .problem-block{border-left:3px solid var(--accent);padding:1rem 1.25rem;background:var(--paper-dark);margin:1rem 0}
+    .problem-block-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--accent-dim);margin-bottom:.4rem}
+    .solution-block{border-left:3px solid var(--green);padding:1rem 1.25rem;background:var(--green-pale);margin:1rem 0}
+    .solution-block-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--green);margin-bottom:.4rem}
+    .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:1.25rem 0}
+    .tag{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.08em;color:var(--ink-light);border:1px solid var(--rule);padding:.15rem .5rem;background:var(--paper-dark)}
+    blockquote{border-left:3px solid var(--ink-faint);padding:.75rem 1.25rem;font-style:italic;color:var(--ink-mid);margin:1.5rem 0;font-size:.92rem}
+    footer{border-top:2px solid var(--ink);max-width:var(--max-w);margin:0 auto;padding:1.5rem 2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer p{font-family:var(--font-mono);font-size:.6rem;color:var(--ink-light)}
+    footer a{color:var(--ink-mid);text-decoration:none}
+    footer a:hover{color:var(--accent)}
+    .tw{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--rule)}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;color:var(--ink-light);text-align:left;padding:.55rem .8rem;background:var(--paper-dark);border-bottom:1px solid var(--rule)}
+    td{padding:.55rem .8rem;border-top:1px solid var(--rule);color:var(--ink-mid);vertical-align:top;line-height:1.55}
+    td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+    .status{border-left:3px solid var(--ink-faint);padding:1rem 1.25rem;background:var(--paper-dark);margin:1.25rem 0}
+    .status-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--ink-light);margin-bottom:.4rem}
+    a.in{color:var(--accent-dim)}
+    /* This page only: game screenshots, and a table whose first column is a sentence. */
+    figure{margin:1.5rem 0}
+    figure a{display:block}
+    figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--paper-dark)}
+    figcaption{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.03em;line-height:1.7;color:var(--ink-light);margin-top:.55rem}
+    .shot-note{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.03em;line-height:1.7;color:var(--ink-light);margin-top:-.4rem}
+    .tw.checks td:first-child{white-space:normal;font-weight:400;font-family:var(--font-mono);font-size:.74rem;width:46%}
+    code{font-family:var(--font-mono);font-size:.82em;color:var(--ink);background:var(--paper-dark);padding:.05rem .3rem;overflow-wrap:anywhere}
+    @media(max-width:600px){
+      nav{padding:.75rem 1.25rem;gap:1rem}
+      .hero{padding:2.5rem 1.25rem 2rem}
+      .body{padding:0 1.25rem 4rem}
+      footer{padding:1.5rem 1.25rem}
+      .tw.checks td:first-child{width:50%}
+    }
+    @media(max-width:420px){nav .opt{display:none}}
+</style>
+
+</head>
+<body>
+<nav>
+  <a href="index.html" class="back">← Portfolio</a>
+  <div class="spacer"></div>
+  <a href="https://fluidfortune.com" target="_blank" class="opt">fluidfortune.com</a>
+  <a href="https://settlementproject.fluidfortune.com" target="_blank" rel="noopener">Game Site</a>
+</nav>
+<div class="hero">
+  <div class="hero-eyebrow">Simulation — FluidFortune Game Labs</div>
+  <h1>Settlement</h1>
+  <div class="hero-sub">Every city begins somewhere.</div>
+  <div class="hero-badges"><span class="badge badge-alpha">PRE-ALPHA 0.0.3</span><span class="badge badge-plain">GODOT 4.7</span><span class="badge badge-plain">IN DEVELOPMENT</span></div>
+  <div class="hero-links"><a href="https://settlementproject.fluidfortune.com" class="btn btn-primary" target="_blank" rel="noopener">Design Journal</a><a href="https://settlementproject.fluidfortune.com/buildlog.html" class="btn btn-sec" target="_blank" rel="noopener">Build Log</a><a href="https://settlementproject.fluidfortune.com/fieldnotes.html" class="btn btn-sec" target="_blank" rel="noopener">Field Notes</a><a href="https://settlementproject.fluidfortune.com/decisions.html" class="btn btn-sec" target="_blank" rel="noopener">Decisions</a></div>
+</div>
+<div class="body">
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">What It Is</div></div>
+    <p><strong>Settlement</strong> is a simulation game about how a place gets built. It opens in the spring of 1824 with one family, one house and one creek. From there the valley is meant to grow into a settlement, a village and a town, or to fail to, depending on what is done in it.</p>
+    <p>People are simulated one at a time, each with their own thirst, hunger, health, skills and life history. The player can look at every one of them and controls none of them. The household is given standing orders, such as how many days of water, food and firewood to keep, and works out for itself who does what. The valley keeps what happens to it: a felled tree stays a stump, and a footpath appears where people have walked.</p>
+    <p>It is a <strong>FluidFortune Game Labs</strong> project, and it is early. This page describes what exists and runs today. The plan for the rest is in the project's <a class="in" href="https://settlementproject.fluidfortune.com" target="_blank" rel="noopener">design journal</a>.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">The Design Rule</div></div>
+    <p>The game refuses only what is physically impossible. Unwise choices are allowed, and what follows from them arrives through the simulation, not through a penalty written for the occasion. A house on the floodplain meets a flood. A garden sown late meets the first frost. No coop meets a fox.</p>
+    <blockquote>Consequences come through the systems, not penalties.</blockquote>
+    <p>Two things keep that fair. The odds are shown before the choice is made. And luck sets the size of the outcome, so the same choice can turn out mildly or badly, and a bad result reads as a gamble that did not pay.</p>
+    <p>The rule is expensive to follow. A game that forbids bad choices needs only a list of them. A game that allows them needs each of its systems to be good enough to produce the consequence without help. Three of those systems are described below.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">How It Is Put Together</div></div>
+    <p>One decision shapes everything else. The world is a set of data records, and the engine is one way of looking at them. A building is a record with an id, a position, a construction year, its materials and its history. Godot draws that record. It does not own it.</p>
+    <div class="tw"><table>
+      <thead><tr><th>LAYER</th><th>WHAT IT DOES</th></tr></thead>
+      <tbody>
+        <tr><td>World records</td><td>The valley, the households, each building and each person, as JSON with ids, positions in region coordinates and histories.</td></tr>
+        <tr><td>Rules files</td><td>Nine JSON files hold the numbers: survival, structures, crops, weather, creek, animals, land, water and exchange. How fast the creek rises, or what an hour of work is worth, is a line in a data file.</td></tr>
+        <tr><td>Simulation core</td><td>About 5,800 lines of GDScript that move the world forward one hour at a time. It references no mesh, camera or interface control. It announces changes through signals and does not know who is listening.</td></tr>
+        <tr><td>Terrain</td><td>The ground is a function, not a model. The simulation asks it how far a floor sits above the creek banks, and the view asks the same function where to draw the grass, so a flood and its picture cannot disagree.</td></tr>
+        <tr><td>World and panel</td><td>Godot scenes that read the records and listen to the core. The save file is written by the simulation alone.</td></tr>
+        <tr><td>Save files</td><td>Versioned JSON, written at each dawn. Older saves are upgraded when they are loaded.</td></tr>
+        <tr><td>Units</td><td>The simulation is metric throughout. Journal entries carry their quantities as tokens, not as text, so switching between US and metric units re-renders the old entries too.</td></tr>
+      </tbody>
+    </table></div>
+    <p>For scale: about 10,500 lines of GDScript in 19 scripts, six of them the simulation core, plus about 1,650 lines of tests and a tool that renders screenshots from a real playthrough.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">The Creek</div></div>
+    <p>Everything in the valley stands next to the creek, so it was the first system that had to be right. It supplies the water, it floods, it runs low in late summer and it freezes.</p>
+    <div class="problem-block"><div class="problem-block-label">The Problem</div><p>A flood on a timer, or on a dice roll each spring, teaches nothing about where to build. To be a consequence, a flood has to come from weather the player has been watching, and it has to reach exactly the ground that is low.</p></div>
+    <div class="solution-block"><div class="solution-block-label">The Model</div><p>Rain and snowmelt on a 32 km² catchment fill a store that releases a little under half its water each day, on top of a base flow that changes by month. Wet or frozen ground sheds more than twice what dry ground does. Flow sets the depth through a rating curve, and that depth is compared with the same ground function that places the buildings. The flood is whatever lies under the water.</p></div>
+    <p>Run over ten years of generated weather, the creek left its banks in eight of them and reached the floor of the first house in two. Placing a building states its flood risk in words before the click. When water enters the house the family walks to high ground and comes back when it drops, and a flood that lasts several days does its damage once.</p>
+    <figure>
+      <a href="img/settlement/12_flood_risk_preview.jpg" target="_blank" rel="noopener"><img src="img/settlement/12_flood_risk_preview.jpg" width="1280" height="720" loading="lazy" alt="Game screenshot. A garden plot is being placed on low ground beside the creek. Text at the top of the screen reads: Flood risk: high, the first big flood reaches it."></a>
+      <figcaption>1 April 1824. A garden plot is being placed on low ground. Before the click, the game says: &ldquo;Flood risk: high — the first big flood reaches it.&rdquo;</figcaption>
+    </figure>
+    <figure>
+      <a href="img/settlement/14_flood.jpg" target="_blank" rel="noopener"><img src="img/settlement/14_flood.jpg" width="1280" height="720" loading="lazy" alt="Game screenshot in heavy rain. The creek has spread across the floodplain and the house stands in water. The side panel reads Creek: FLOODING, 6.4 ft deep, and lists all four members of the household as sheltering on high ground from the flood."></a>
+      <figcaption>9 May 1824, heavy rain on a wet spring. The creek is 6.4 ft deep and over the whole floodplain, with the house standing in water. All four of the family are on high ground.</figcaption>
+    </figure>
+    <p class="shot-note">Screenshots on this page are unedited frames from the game, as published in the project's build log. Each carries the version number that was current when it was taken. Select one to open it at full size.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">Shared Water</div></div>
+    <div class="problem-block"><div class="problem-block-label">The Problem</div><p>Drinking water and waste go to the same creek. For one family that is a question of where to dig the privy. With a second household on the same water, what one family does upstream is what the other drinks.</p></div>
+    <div class="solution-block"><div class="solution-block-label">The Model</div><p>Every source of waste has a position and a daily load: the family, the privy, penned animals, a cow wading in to drink. The share that reaches the creek falls off with distance from the bank, about 70% from a privy a few metres away and almost nothing from 30 metres back. In the creek it moves downstream only, fades over about 250 metres and is diluted by the day's flow. Frozen ground holds most of it back until the thaw, and a flood that reaches a privy washes the pit into the creek.</p></div>
+    <p>In test years the family had one or two cases of the flux a year with no privy, fewer than one with a privy dug well back, and three or four with one on the bank. The game does not say where to dig. Placing a privy shows how much of it will seep into the creek, the Water panel reports what it leaks afterwards, and when the usual spot is fouled the family fetches its water upstream of the privy instead.</p>
+    <figure>
+      <a href="img/settlement/37_downstream_of_the_privy.jpg" target="_blank" rel="noopener"><img src="img/settlement/37_downstream_of_the_privy.jpg" width="1280" height="720" loading="lazy" alt="Game screenshot in summer. A cabin, a haystack and a privy stand beside the creek. The Water section of the side panel reads: Drinking water: clean. Fetched from the creek: clean there. Privy: about 71% seeps into the creek."></a>
+      <figcaption>14 August 1824. The Water panel reports that about 71% of what goes into this privy reaches the creek. The family has fetched its water upstream of it since 3 April, and what they drink is clean.</figcaption>
+    </figure>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">A Second Household</div></div>
+    <p>In the second spring another family, the Pratts, comes up the valley road, marks a claim and raises a cabin. They fell real trees and quarry real stone on their own land, wear their own paths and drink from the same creek.</p>
+    <div class="problem-block"><div class="problem-block-label">The Problem</div><p>Trade between households is where a simulation quietly starts inventing goods. A gift that arrives in one store without leaving another, or a debt settled from an empty cellar, corrupts every number that depends on it.</p></div>
+    <div class="solution-block"><div class="solution-block-label">The Model</div><p>A transfer moves only what the giver has and the receiver has room for, and the ledger records exactly that amount. Work owed is a debt in hours. Goods lent are a debt in kind. A debt comes due, runs late and then defaults, and it never pushes a store below zero. The neighbours judge an offer from their own position: what they are short of is worth more to them, they keep a reserve, and they accept a little less from a household they think well of.</p></div>
+    <p>What they think of the player's household moves only with what that household has done, such as lending when asked, declining when they were short, sending hands to a cabin raising or forgiving a debt. There is no other way to change it.</p>
+    <figure>
+      <a href="img/settlement/49_a_deal_with_the_pratts.jpg" target="_blank" rel="noopener"><img src="img/settlement/49_a_deal_with_the_pratts.jpg" width="1280" height="720" loading="lazy" alt="Game screenshot of a dialog titled A deal with the Pratts. The Hales offer 22 lb of food and 110 lb of firewood in return for 8 hours of work. A line reads: They'd accept: They think it's generous."></a>
+      <figcaption>2 July 1825. A proposed deal: 22 lb of food and 110 lb of firewood for 8 hours of the Pratts' work. The game shows what the neighbours hold, what they think of the offer, and their record with the family so far.</figcaption>
+    </figure>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">How It Is Checked</div></div>
+    <p>A headless runner drives the simulation directly, with no window and no scene loaded. As of build step 19 it makes <strong>378 checks in 25 groups</strong>, and the working rule is that every one of them passes before anything is committed. Several run a full simulated year and then ask a plain question. These are check names as they are written in the test file:</p>
+    <div class="tw checks"><table>
+      <thead><tr><th>CHECK</th><th>WHAT IT HOLDS</th></tr></thead>
+      <tbody>
+        <tr><td>everyone survives a year on routine work alone</td><td>The default standing orders keep a family of four alive through 8,760 hourly steps with no input.</td></tr>
+        <tr><td>one flood does its damage once</td><td>A flood that lasts several days is one event.</td></tr>
+        <tr><td>a transfer moves food without making or losing any</td><td>Goods are conserved between households.</td></tr>
+        <tr><td>never more than the giver has; no store goes below zero</td><td>No trade or debt can overdraw a store.</td></tr>
+        <tr><td>older save: the claim covers the old house and the new cabin</td><td>A save made before land claims existed gets a claim fitted around the family's buildings when it is loaded.</td></tr>
+        <tr><td>same weather after loading a save</td><td>A game that is saved and reloaded gets the same weather as the one that kept running.</td></tr>
+        <tr><td>looking at the water report changes nothing</td><td>Reading the state has no side effects.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The checks test the simulation, not the screen. For the screen, a second tool starts a new world, plays it the way a player would under a virtual display, and saves frames at chosen dates. Nothing in a frame is posed. Looking at those frames is how the project caught a side panel running off the screen, paths drawn green on snow, people standing underground on hillsides, and a panel bug that broke the game while every check passed.</p>
+    <p>Some faults only playing finds. In an early flood the family was found eating lunch while standing in floodwater. The rule that sends them to high ground came from that, and checks now hold it.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">How It Is Built</div></div>
+    <p>I set the direction, make the design decisions and play the result. The code is written with AI coding agents working to a rule set kept in the repository: world state lives in data records, the simulation knows nothing about meshes or interface, every check passes before a commit, and a screenshot is only ever taken from the game. The project's <a class="in" href="https://settlementproject.fluidfortune.com/technical.html" target="_blank" rel="noopener">technical page</a> names the tools.</p>
+    <p>The work is recorded in public as it happens. Each build step has a page that says what was planned, what was built and what playing it turned up, and each design decision is listed with its reason. As of 29 November 2026 there are nineteen steps and more than fifty decisions on record, including what the tests missed.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"><div class="section-label">Status</div></div>
+    <div class="status"><div class="status-label">NOVEMBER 2026</div><p>Pre-alpha, version 0.0.3. It runs from the Godot editor and there is no public build yet. In the game today: one valley of about 146 acres; a household simulated hour by hour; weather, the creek and its floods; a garden and a farming year; a root cellar; livestock; a log cabin raised in stages; land claims; water quality; and a second family, with trade between the two households and a ledger of what each owes the other.</p><p>Not built yet: more than two households, land as property, a way across the creek, and the trades, commerce and government of a town. The graphics are plain low-poly shapes. The neighbours are simulated more simply than the player's household, on a daily plan instead of hour by hour, and frost arrives on fixed calendar dates.</p></div>
+    <div class="tags"><span class="tag">Godot 4.7</span><span class="tag">GDScript</span><span class="tag">Simulation</span><span class="tag">Data-Driven Rules</span><span class="tag">JSON</span><span class="tag">Headless Tests</span><span class="tag">Xvfb / OpenGL</span><span class="tag">Hydrology</span><span class="tag">Design Journal</span></div>
+  </div>
+</div>
+<footer>
+  <p>Eric Becker — Fluid Fortune — November 2026</p>
+  <p><a href="index.html">← Portfolio</a> &nbsp;·&nbsp; <a href="https://fluidfortune.com">Main Site</a> &nbsp;·&nbsp; <a href="mailto:forge@fluidfortune.com">forge@fluidfortune.com</a></p>
+</footer>
+</body>
+</html>

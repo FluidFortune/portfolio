@@ -61,6 +61,14 @@
     footer p{font-family:var(--font-mono);font-size:.6rem;color:var(--ink-light)}
     footer a{color:var(--ink-mid);text-decoration:none}
     footer a:hover{color:var(--accent)}
+    .tw{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--rule)}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;color:var(--ink-light);text-align:left;padding:.55rem .8rem;background:var(--paper-dark);border-bottom:1px solid var(--rule)}
+    td{padding:.55rem .8rem;border-top:1px solid var(--rule);color:var(--ink-mid);vertical-align:top;line-height:1.55}
+    td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+    .status{border-left:3px solid var(--ink-faint);padding:1rem 1.25rem;background:var(--paper-dark);margin:1.25rem 0}
+    .status-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.2em;color:var(--ink-light);margin-bottom:.4rem}
+    a.in{color:var(--accent-dim)}
 </style>
 
 </head>
@@ -72,10 +80,10 @@
   <a href="https://github.com/FluidFortune" target="_blank">GitHub</a>
 </nav>
 <div class="hero">
-  <div class="hero-eyebrow">Embedded Systems — ESP32-S3</div>
+  <div class="hero-eyebrow">Embedded Systems — ESP32-S3 · C5 · P4</div>
   <h1>Pisces Moon OS</h1>
   <div class="hero-sub">The Ghost Engine never stops. The SPI Bus Treaty is why.</div>
-  <div class="hero-badges"><span class="badge badge-live">● LIVE — PUBLIC</span><span class="badge badge-alpha">v1.1.1 "THE ARSENAL"</span><span class="badge badge-agpl">AGPL-3.0</span></div>
+  <div class="hero-badges"><span class="badge badge-live">● LIVE — PUBLIC</span><span class="badge badge-alpha">v1.2.1 "COURT JESTER"</span><span class="badge badge-alpha">P4 EDITION IN DEVELOPMENT</span><span class="badge badge-agpl">AGPL-3.0</span></div>
   <div class="hero-links"><a href="https://github.com/FluidFortune/pisces-moon-os" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a><a href="https://fluidfortune.com/sovereignty.html" class="btn btn-sec" target="_blank" rel="noopener">Sovereignty White Paper</a><a href="https://fluidfortune.com/pisces-moon.html" class="btn btn-sec" target="_blank" rel="noopener">Project Page</a></div>
 </div>
 <div class="body">
@@ -95,20 +103,59 @@
   </div>
   <div class="section">
     <div class="section-rule"><div class="section-label">What It Is</div></div>
-    <p>Pisces Moon OS is a dual-core operating system for the LilyGO T-Deck Plus — a $50 device with a color screen, a physical QWERTY keyboard, a touchscreen, a trackball, WiFi, Bluetooth LE, LoRa long-range radio, GPS, I2S audio, and MicroSD storage. It ships 47 applications across 7 categories, runs a continuous passive wardriving engine on Core 0 while the user operates any application on Core 1, and provides a hardware-secured Ghost Partition with sub-millisecond data destruction.</p>
+    <p>Pisces Moon OS is an operating system for handheld ESP32 field devices: a launcher, roughly 80 apps, and a persistent background collector, on hardware that is sold as single-purpose. It began on the LilyGO T-Deck Plus, a $50 device with a screen, a QWERTY keyboard, WiFi, Bluetooth LE, LoRa, GPS and a MicroSD slot. It now builds for a fleet from one codebase.</p>
+    <p>The radio side is a passive survey instrument. It listens and logs Wi-Fi access points, Bluetooth advertisers and LoRa nodes with a GPS position, in WiGLE format. It does not inject, join or interfere with networks the operator does not own. The Ghost Partition splits the SD card into a public side and a PIN-gated hidden side with a decoy mode and a wipe.</p>
     <blockquote>"The forge didn't need VC funding to build the Saturn V. It just needed focus and the right raw materials."</blockquote>
+  </div>
+  <div class="section">
+    <div class="section-rule"><div class="section-label">The Fleet</div></div>
+    <p>Version 1.2.1 (May 27, 2026) runs on six devices. Device differences live behind compile-time guards, and every screen reads its size at runtime.</p>
+    <div class="tw"><table>
+      <thead><tr><th>DEVICE</th><th>CHIP</th><th>WHAT IT IS</th></tr></thead>
+      <tbody>
+        <tr><td>T-Deck Plus</td><td>ESP32-S3, 8 MB PSRAM</td><td>The origin device. Keyboard and trackball, LoRa, GPS. Runs the full suite.</td></tr>
+        <tr><td>T-LoRa Pager</td><td>ESP32-S3, 8 MB PSRAM</td><td>Pager-style mesh device with a rotary encoder.</td></tr>
+        <tr><td>Cardputer ADV</td><td>ESP32-S3, no PSRAM</td><td>Four concurrent radios on 320 KB of RAM. The proof that the architecture scales down.</td></tr>
+        <tr><td>C28P</td><td>ESP32-S3, 8 MB PSRAM</td><td>2.8" touch kiosk with full-duplex audio.</td></tr>
+        <tr><td>Maxine</td><td>ESP32-S3</td><td>5" 800×480 wall display.</td></tr>
+        <tr><td>NM-CYD-C5</td><td>ESP32-C5 (RISC-V)</td><td>The only 5 GHz radio in the fleet. Dual-band Wi-Fi 6.</td></tr>
+      </tbody>
+    </table></div>
+    <p>A T-Embed CC1101 target adds sub-GHz, nRF24 and NFC tools that receive and measure. It builds, and a first hardware boot showed the radios responding; broader RF behaviour is unverified.</p>
+  </div>
+  <div class="section">
+    <div class="section-rule"><div class="section-label">P4 Edition — In Development</div></div>
+    <p>The OS has been ported to the ESP32-P4, a much faster dual-core RISC-V chip with 32 MB of PSRAM, paired with an ESP32-C6 for Wi-Fi and Bluetooth. Three boards build from one tree: the LilyGO T-Display-P4 and the Elecrow CrowPanel 7" and 5".</p>
+    <div class="tw"><table>
+      <thead><tr><th>AREA</th><th>STATE ON THE T-DISPLAY-P4</th></tr></thead>
+      <tbody>
+        <tr><td>Core platform</td><td>Confirmed on hardware: portrait touch UI, panel auto-detect, SD, GPS and clock, and Wi-Fi and BLE after a one-time on-device install of the C6 radio firmware.</td></tr>
+        <tr><td>Camera and gallery</td><td>Confirmed on hardware: live preview, hardware-JPEG photos to SD, and a gallery with zoom, rotate and delete.</td></tr>
+        <tr><td>Audio, games, tools</td><td>Built, not yet confirmed: MP3/WAV player and recorder, 16 games plus Chess, file browser, calendar, hash tool, QR scanner.</td></tr>
+        <tr><td>Radio and dev tools</td><td>Built, not yet confirmed: BLE GATT explorer, network scanner, a swept sub-GHz spectrum view on the SX1262, an agent terminal for local models, MicroPython and an SSH client.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="status"><div class="status-label">STATUS</div><p>The P4 edition is unreleased working code. One open fault remains on the T-Display: switching repeatedly between camera and gallery eventually whites the screen.</p></div>
+  </div>
+  <div class="section">
+    <div class="section-rule"><div class="section-label">The Field Record</div></div>
+    <p>In November 2026 every wardrive log the fleet had written since March was audited as one dataset: 4.3 million observations from two recorders. The <a class="in" href="https://fluidfortune.com/signals-atlas.html" target="_blank" rel="noopener">Signals Atlas</a> found that the logs recorded a position and nothing about how good it was, and it documented one twelve-minute stretch where a parked T-Deck reported itself 556 km away while still hearing the networks around it.</p>
+    <p>WarDrive was changed in response. It now records satellites, dilution of precision and per-satellite signal strength, writes a GNSS quality log beside each session, and estimates its own accuracy in metres. A location guard refuses stale, estimated and impossible fixes, and holds any sudden jump that the surrounding Wi-Fi contradicts: if the networks did not change, the device did not move. A single locked GPS feed removes a fault that tore coordinates in half on the Cardputer.</p>
+    <div class="status"><div class="status-label">STATUS</div><p>This work compiles for the T-Deck Plus, T-LoRa Pager and Cardputer ADV and passes host tests, including a replay of the 556 km event that the guard holds for all 720 seconds. It has not been flashed to a device or released.</p></div>
+    <p>The analysis side of the same work is <a class="in" href="the-clinician.html">The Clinician</a>.</p>
   </div>
   <div class="section">
     <div class="section-rule"><div class="section-label">What It Solves</div></div>
     <h3>No General-Purpose OS Existed</h3><p>Every previous ESP32-S3 project was single-function firmware. Pisces Moon OS is the first platform where you launch applications, switch between them, and the device's identity is not defined by what is currently running.</p><h3>Hardware Upgrade Treadmill</h3><p>Enterprise field intelligence hardware costs $500–$2,000 per unit. Pisces Moon OS on a $50 T-Deck Plus exceeds the capabilities of commercial alternatives at a fraction of the cost. The sunk hardware cost is already paid.</p><h3>Cloud Dependency in Security Contexts</h3><p>AI inference runs on-device via the Gemini API with user-supplied tokens — no data leaving the hardware in offline mode. LoRa mesh radio operates without cell towers or internet infrastructure. The Ghost Partition protects sensitive data without cloud key management.</p>
   </div>
   <div class="section">
-    <div class="section-rule"><div class="section-label">Six Novel Engineering Problems</div></div>
-    <div class="problem-block"><div class="problem-block-label">Problem 1 — The SPI Bus Conflict</div><p>MicroSD and LoRa radio share the ESP32-S3's SPI bus. Simultaneous operation under sustained load causes non-deterministic Guru Meditation crashes. No documented solution existed for this hardware platform.</p></div><div class="solution-block"><div class="solution-block-label">The Invention — The SPI Bus Treaty</div><p>A named architectural standard. Four rules: hit and run (open, write, close, release immediately), no extended holds, radio traffic management via shared boolean flag, metadata-only destructive operations. Every component in the OS obeys them. Every third-party ELF module developer is required to obey them. The Treaty is a platform contract, not an implementation detail — and the first documented instance of this solution class on the ESP32-S3.</p></div><div class="problem-block"><div class="problem-block-label">Problem 2 — Memory Exhaustion</div><p>Running wardriving, AI client, BLE scanner, GPS, LoRa, and 60fps UI simultaneously exhausts 320KB internal SRAM. Crashes appeared as different bugs in different subsystems.</p></div><div class="solution-block"><div class="solution-block-label">Solution — PSRAM Heap Redirection</div><p>Single compiler flag -DCONFIG_SPIRAM_USE_MALLOC=1 transparently routes large heap allocations to 8MB PSRAM. First application in a general-purpose OS context for this hardware.</p></div><div class="problem-block"><div class="problem-block-label">Problem 3 — Dual-Core Task Synchronization</div><p>Core 0 Ghost Engine and Core 1 UI concurrent SD card access corrupts SdFat data structures. Only manifests at high WiFi network density — invisible in lab, near-certain in downtown Los Angeles.</p></div><div class="solution-block"><div class="solution-block-label">Solution — FreeRTOS Mutex + Radio Flag</div><p>Mutex created before either core starts. Every SD operation acquires, executes, releases. Radio state flag prevents simultaneous AI client and wardriving scanner operation. Zero crashes post-implementation in field testing.</p></div><div class="problem-block"><div class="problem-block-label">Problem 4 — Dense RF Environment Instability</div><p>150+ simultaneous BLE advertising devices cause callback stack overflow. GPS timeouts, display corruption, and random reboots were all the same root cause — impossible to reproduce in a lab.</p></div><div class="solution-block"><div class="solution-block-label">Solution — Stack Sizing, Scan Buffering, GPS Drain Loops</div><p>All three fixes required simultaneously. Validated in downtown Los Angeles: sustained operation, no crashes, GPS fix maintained throughout.</p></div><div class="problem-block"><div class="problem-block-label">Problem 5 — Security Architecture Under Hardware Constraints</div><p>AES encryption — the standard solution for the Ghost Partition — holds the SPI bus long enough to crash the device via the same mechanism as Problem 1.</p></div><div class="solution-block"><div class="solution-block-label">Solution — Metadata Deletion and Threat Model Calibration</div><p>Deleting OS index files renders all Ghost Partition data permanently unreachable in milliseconds, within SPI Bus Treaty budget. Threat model documented honestly: complete against casual inspection, meaningful delay against laboratory forensics.</p></div><div class="problem-block"><div class="problem-block-label">Problem 6 — GPS Module Hardware Variation</div><p>LilyGO manufactured two production batches with different GPS modules at different baud rates. Undocumented. Silent failure — no error output. No fix in any community forum.</p></div><div class="solution-block"><div class="solution-block-label">Solution — Baud Rate Auto-Detection</div><p>Attempts initialization at each supported rate, latches to first valid NMEA output. First documented solution to this hardware variation problem.</p></div>
+    <div class="section-rule"><div class="section-label">Six of Eleven Problems</div></div>
+    <p>These six came from the T-Deck Plus. Five more surfaced porting to the T-LoRa Pager and the Cardputer; all eleven are written up in the <a class="in" href="https://fluidfortune.com/sovereignty.html" target="_blank" rel="noopener">white paper</a>.</p>
+    <div class="problem-block"><div class="problem-block-label">Problem 1 — The SPI Bus Conflict</div><p>MicroSD and LoRa radio share the ESP32-S3's SPI bus. Simultaneous operation under sustained load causes non-deterministic Guru Meditation crashes. No documented solution existed for this hardware platform.</p></div><div class="solution-block"><div class="solution-block-label">The Invention — The SPI Bus Treaty</div><p>A named architectural standard. Four rules: hit and run (open, write, close, release immediately), no extended holds, radio traffic management via shared boolean flag, metadata-only destructive operations. Every component in the OS obeys them. Every third-party ELF module developer is required to obey them. The Treaty is a platform contract, not an implementation detail — and the first documented instance of this solution class on the ESP32-S3.</p></div><div class="problem-block"><div class="problem-block-label">Problem 2 — Memory Exhaustion</div><p>Running wardriving, AI client, BLE scanner, GPS, LoRa, and 60fps UI simultaneously exhausts 320KB internal SRAM. Crashes appeared as different bugs in different subsystems.</p></div><div class="solution-block"><div class="solution-block-label">Solution — PSRAM Heap Redirection</div><p>Single compiler flag -DCONFIG_SPIRAM_USE_MALLOC=1 transparently routes large heap allocations to 8MB PSRAM. First application in a general-purpose OS context for this hardware.</p></div><div class="problem-block"><div class="problem-block-label">Problem 3 — Dual-Core Task Synchronization</div><p>Core 0 Ghost Engine and Core 1 UI concurrent SD card access corrupts SdFat data structures. Only manifests at high WiFi network density — invisible in lab, near-certain in downtown Los Angeles.</p></div><div class="solution-block"><div class="solution-block-label">Solution — FreeRTOS Mutex + Radio Flag</div><p>Mutex created before either core starts. Every SD operation acquires, executes, releases. Radio state flag prevents simultaneous AI client and wardriving scanner operation. Zero crashes post-implementation in field testing.</p></div><div class="problem-block"><div class="problem-block-label">Problem 4 — Dense RF Environment Instability</div><p>150+ simultaneous BLE advertising devices cause callback stack overflow. GPS timeouts, display corruption, and random reboots were all the same root cause — impossible to reproduce in a lab.</p></div><div class="solution-block"><div class="solution-block-label">Solution — Stack Sizing, Scan Buffering, GPS Drain Loops</div><p>All three fixes required simultaneously. Validated in downtown Los Angeles: sustained operation, no crashes, GPS fix maintained throughout.</p></div><div class="problem-block"><div class="problem-block-label">Problem 5 — Security Architecture Under Hardware Constraints</div><p>AES encryption — the standard solution for the Ghost Partition — holds the SPI bus long enough to crash the device via the same mechanism as Problem 1.</p></div><div class="solution-block"><div class="solution-block-label">Solution — A Logical Wipe, With Its Limits Documented</div><p>The wipe deletes the Ghost Partition index files and the session files on both partitions, inside the SPI Bus Treaty budget. It does not overwrite sectors, so recovery tools and chip-off forensics can still read deleted data. It protects against inspection of the device, not against a laboratory. A threat model that needs guaranteed destruction should destroy the card.</p></div><div class="problem-block"><div class="problem-block-label">Problem 6 — GPS Module Hardware Variation</div><p>LilyGO manufactured two production batches with different GPS modules at different baud rates. Undocumented. Silent failure — no error output. No fix in any community forum.</p></div><div class="solution-block"><div class="solution-block-label">Solution — Baud Rate Auto-Detection</div><p>Attempts initialization at each supported rate, latches to first valid NMEA output. First documented solution to this hardware variation problem.</p></div>
   </div>
   <div class="section">
     <div class="section-rule"><div class="section-label">Technical Stack</div></div>
-    <div class="tags"><span class="tag">C++</span><span class="tag">FreeRTOS</span><span class="tag">ESP-IDF</span><span class="tag">Arduino Framework</span><span class="tag">PlatformIO</span><span class="tag">SdFat</span><span class="tag">NimBLE</span><span class="tag">TinyGPS++</span><span class="tag">ArduinoJson</span><span class="tag">LovyanGFX</span><span class="tag">SX1262 LoRa</span></div><p>Dual-core architecture: Core 1 (UI + applications) / Core 0 (Ghost Engine wardriving). 47 applications across: Security Tools, AI Terminal, Communications, Games, Utilities, CYBER Tools, Field Reference. ELF module runtime for SD card app deployment without reflashing.</p>
+    <div class="tags"><span class="tag">C++</span><span class="tag">FreeRTOS</span><span class="tag">ESP-IDF</span><span class="tag">Arduino Framework</span><span class="tag">PlatformIO</span><span class="tag">SdFat</span><span class="tag">NimBLE</span><span class="tag">TinyGPS++</span><span class="tag">ArduinoJson</span><span class="tag">LovyanGFX</span><span class="tag">SX1262 LoRa</span></div><p>Dual-core architecture on the S3: Core 1 (UI + applications) / Core 0 (Ghost Engine wardriving). The P4 edition is ESP-IDF, component-based. Applications across: Security Tools, AI Terminal, Communications, Games, Utilities, CYBER Tools, Field Reference. ELF module runtime for SD card app deployment without reflashing.</p>
   </div>
   <div class="section">
     <div class="section-rule"><div class="section-label">The Receipt</div></div>
@@ -116,7 +163,7 @@
   </div>
 </div>
 <footer>
-  <p>Eric Becker — Fluid Fortune — April 2026</p>
+  <p>Eric Becker — Fluid Fortune — updated November 2026</p>
   <p><a href="index.html">← Portfolio</a> &nbsp;·&nbsp; <a href="https://fluidfortune.com">Main Site</a> &nbsp;·&nbsp; <a href="mailto:forge@fluidfortune.com">forge@fluidfortune.com</a></p>
 </footer>
 </body>
